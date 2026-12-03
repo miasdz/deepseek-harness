@@ -55,6 +55,15 @@ export interface DesktopElectronBuilderConfig {
     readonly allowToChangeInstallationDirectory: false
     readonly installerLanguages: readonly string[]
   }
+  readonly linux: {
+    readonly executableName: string
+    readonly maintainer: string
+    readonly category: string
+    readonly target: readonly ['AppImage', 'deb']
+  }
+  readonly deb: {
+    readonly packageName: string
+  }
   readonly beforeBuild: () => Promise<boolean>
   readonly beforePack: (context: BeforePackContext) => Promise<void>
   readonly afterPack: (context: AfterPackContext) => Promise<void>

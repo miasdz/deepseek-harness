@@ -53,3 +53,15 @@ it('accepts a stable prerelease in an unsigned Windows x64 configuration', () =>
   expect(config.extraMetadata).toMatchObject({ version })
   expect(config.publish).toBeNull()
 })
+
+it('builds a schema-valid Linux local target without update policy', () => {
+  const config = createElectronBuilderConfig({
+    DSH_DESKTOP_APP_ID: 'com.example.channel-test',
+    DSH_DESKTOP_UNSIGNED: '1',
+  }, 'linux', 'x64')
+  // electron-builder rejects packageName on the linux block; only the deb target options accept it.
+  expect(config.linux).toMatchObject({ executableName: 'DeepSeek Harness', maintainer: 'Hangzhou DeepSeek Artificial Intelligence Co., Ltd.', category: 'Development', target: ['AppImage', 'deb'] })
+  expect(config.linux).not.toHaveProperty('packageName')
+  expect(config.deb).toMatchObject({ packageName: 'deepseek-harness' })
+  expect(config.publish).toBeNull()
+})

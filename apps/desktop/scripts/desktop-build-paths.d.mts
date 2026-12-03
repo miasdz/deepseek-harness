@@ -1,5 +1,30 @@
 import type { DesktopAutoUpdateTarget } from '@deepseek-ai/dsh-desktop-publisher/desktop-auto-update-environment.mjs'
 
+/**
+ * Desktop build target: the shipped update targets plus the Linux x64 target an
+ * unpackaged development host builds against. Linux x64 is a local-build target only;
+ * it is never a release, upload, or auto-update target, so it stays out of {@link DesktopAutoUpdateTarget}.
+ */
+export type DesktopBuildTarget = DesktopAutoUpdateTarget | 'linux-x64'
+
+/** Platform and architecture of the payload one build target prepares. */
+type DesktopTargetPayload<Target extends DesktopBuildTarget> = {
+  readonly platform: Target extends 'linux-x64' ? 'linux' : 'darwin' | 'win32'
+  readonly arch: Target extends 'mac-arm64' ? 'arm64' : 'arm64' | 'x64'
+}
+
+/**
+ * Payload platform and architecture of a shipped release target (Windows or macOS only).
+ * Packaging, upload, and CI code type against this so the Linux development target never reaches a release payload.
+ */
+export type DesktopReleaseTargetPayload = { readonly platform: 'darwin' | 'win32'; readonly arch: 'arm64' | 'x64' }
+
+/**
+ * Payload platform and architecture of any build target, including the local Linux x64 packaging target.
+ * Runtime-preparation steps (primary runtime, package set, dsh) type against this because they run for local Linux packaging; upload, auto-update, signing, and notarization never do.
+ */
+export type DesktopBuildTargetPayload = { readonly platform: 'darwin' | 'win32' | 'linux'; readonly arch: 'arm64' | 'x64' }
+
 /** Mutable target directories plus shared download and package caches. */
 export interface DesktopTargetBuildPaths {
   readonly root: string
@@ -29,6 +54,21 @@ export function resolveDesktopBuildTarget(
   env?: NodeJS.ProcessEnv,
   hostPlatform?: NodeJS.Platform,
   hostArch?: string,
+): DesktopBuildTarget
+
+/**
+ * Resolve the fixed build target for release work, rejecting the Linux development target.
+ * Packaging, upload, and CI run only on Windows and macOS; a Linux target is a misconfiguration and fails loudly.
+ * @param env - Packaging environment.
+ * @param hostPlatform - Build-host platform used when no target override exists.
+ * @param hostArch - Build-host architecture used when no target override exists.
+ * @returns Release update target.
+ * @throws When the selected target is the Linux development target.
+ */
+export function resolveDesktopPackageTarget(
+  env?: NodeJS.ProcessEnv,
+  hostPlatform?: NodeJS.Platform,
+  hostArch?: string,
 ): DesktopAutoUpdateTarget
 
 /**
@@ -37,18 +77,15 @@ export function resolveDesktopBuildTarget(
  * @param environment - Packaging environment with an optional absolute cache directory.
  * @returns Target paths plus shared download and package caches.
  */
-export function desktopTargetBuildPaths(target: DesktopAutoUpdateTarget, environment?: NodeJS.ProcessEnv): DesktopTargetBuildPaths
+export function desktopTargetBuildPaths(target: DesktopBuildTarget, environment?: NodeJS.ProcessEnv): DesktopTargetBuildPaths
 
 /**
  * Return the platform and architecture of the payload one release target prepares.
- * Windows is prepared as x64 only, so this differs from the build host on an arm64 Windows machine.
+ * Windows and Linux are prepared as x64 only, so this differs from the build host on an arm64 Windows machine.
  * @param target - Supported Desktop target name.
  * @returns Platform and architecture of the prepared payload.
  */
-export function desktopTargetPlatform(target: DesktopAutoUpdateTarget): {
-  readonly platform: 'darwin' | 'win32'
-  readonly arch: 'arm64' | 'x64'
-}
+export function desktopTargetPlatform<Target extends DesktopBuildTarget>(target: Target): DesktopTargetPayload<Target>
 
 /**
  * Resolve the paths owned by the target selected in a packaging environment.

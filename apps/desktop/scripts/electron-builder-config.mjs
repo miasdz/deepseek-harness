@@ -68,7 +68,7 @@ export function createElectronBuilderConfig(
   if (skipNotarization && (unsigned || resolvedPlatform !== 'darwin')) throw new Error('Skipping notarization requires a signed macOS build')
   const packagesMacOS = targetPlatform === 'darwin' || (targetPlatform === undefined && hostPlatform === 'darwin')
   const packagesWindows = resolvedPlatform === 'win32'
-  const policy = packagesMacOS && unsigned ? undefined : resolveDesktopPolicyEnvironment(env)
+  const policy = resolvedPlatform === 'linux' || (packagesMacOS && unsigned) ? undefined : resolveDesktopPolicyEnvironment(env)
   if (resolvedPlatform === 'win32') installWindowsDirectoryInstaller()
   const macOSSigning = packagesMacOS && !unsigned ? resolveMacOSSigningEnvironment(env) : undefined
   if (packagesMacOS && !unsigned && !skipNotarization) resolveMacOSNotarizationEnvironment(env)
@@ -102,7 +102,7 @@ export function createElectronBuilderConfig(
   if (windowsSigner !== undefined) {
     installWindowsNsisBootstrapSigner({ sign: windowsSigner })
   }
-  const update = unsigned ? undefined : resolveDesktopAutoUpdateConfig(env, resolvedPlatform, resolvedArch)
+  const update = unsigned || resolvedPlatform === 'linux' ? undefined : resolveDesktopAutoUpdateConfig(env, resolvedPlatform, resolvedArch)
   if (preparedRuntime !== undefined) buildPaths.dsh = preparedRuntime
   // electron-builder merges extraMetadata into the packaged manifest, so a build version here reaches
   // the artifact names, the update feed, and the installed app.getVersion() the updater compares against.
@@ -118,6 +118,8 @@ export function createElectronBuilderConfig(
       ...(policy === undefined ? {} : { dshMandatoryUpdatePolicy: policy }),
       ...buildVersion === productVersion ? {} : { version: buildVersion },
       ...packaged === undefined ? {} : { dshBuildCommit: packaged.commit, dshBuildDirty: packaged.dirty },
+      // fpm (deb/rpm) requires a project URL; it reads metadata.homepage. Scoped to Linux so macOS and Windows artifacts are unchanged.
+      ...resolvedPlatform === 'linux' ? { homepage: 'https://github.com/deepseek-ai/deepseek-harness' } : {},
     },
     productName: 'DeepSeek Harness',
     // The default copyright uses author.name; this line names the product instead.
@@ -259,8 +261,18 @@ export function createElectronBuilderConfig(
       target: ['nsis'],
     },
     linux: {
+      // Linux derives executableName from the scoped package name ("@deepseek-ai/dsh-desktop" -> "@deepseek-aidsh-desktop"),
+      // whose "@"/separator are invalid in an AppImage path; pin it to the productName used as the binary on macOS and Windows.
+      executableName: 'DeepSeek Harness',
+      // deb needs a maintainer; supply it here so fpm does not fall back to an author email the private package omits.
+      maintainer: 'Hangzhou DeepSeek Artificial Intelligence Co., Ltd.',
       category: 'Development',
-      target: ['AppImage'],
+      target: ['AppImage', 'deb'],
+    },
+    // deb rejects a packageName containing spaces or "@"; the default derived from productName is invalid as a Debian
+    // package name, so pin a lowercase separator-free one (LinuxTargetSpecificOptions only accepts this under deb).
+    deb: {
+      packageName: 'deepseek-harness',
     },
     nsis: {
       uninstallDisplayName: '${productName}',
