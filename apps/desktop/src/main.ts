@@ -1313,9 +1313,13 @@ async function main(): Promise<void> {
     tray?.relabel()
   }
   refreshApplicationMenu()
-  const trayIconPath = development ? join(app.getAppPath(), 'resources', 'tray-windows.ico') : join(process.resourcesPath, 'tray.ico')
-  if (process.platform === 'win32') {
+  // Windows reads the multi-size ICO so the shell picks the bitmap for the display scale; GTK scales one PNG.
+  const trayIconPath = development
+    ? join(app.getAppPath(), 'resources', process.platform === 'win32' ? 'tray-windows.ico' : 'tray-linux.png')
+    : join(process.resourcesPath, process.platform === 'win32' ? 'tray.ico' : 'tray.png')
+  if (process.platform !== 'darwin') {
     // The tray is the way back to a hidden window; without it, relaunching the application still focuses it.
+    // On Linux a shell that routes activation to the context menu still reaches the window through its Open entry.
     try {
       tray = new DesktopTray({ iconPath: trayIconPath, locale: currentDesktopLocale,
         open: () => { focusPrimaryWindow() }, quit: () => { app.quit() } })
