@@ -59,6 +59,7 @@ export interface DesktopElectronBuilderConfig {
     readonly executableName: string
     readonly maintainer: string
     readonly category: string
+    readonly icon: string
     readonly target: readonly ['AppImage', 'deb']
   }
   readonly deb: {

@@ -14,6 +14,11 @@ import { WELCOME_IPC, type WelcomeOperations } from './welcome-api.ts'
  * @returns sandboxed window options with a locale-only preload.
  */
 export function welcomeWindowOptions(platform: NodeJS.Platform, locale: DesktopLocale): BrowserWindowConstructorOptions {
+  // Windows reads the exe's embedded icon and macOS reads the bundle's; on Linux the WM only sees an icon
+  // when the BrowserWindow supplies one, so set it here alongside the primary window.
+  const linuxIcon = platform === 'linux'
+    ? (app.isPackaged ? join(process.resourcesPath, 'icon.png') : join(app.getAppPath(), 'resources', 'icon.png'))
+    : undefined
   return {
     width: 600,
     height: 700,
@@ -25,6 +30,7 @@ export function welcomeWindowOptions(platform: NodeJS.Platform, locale: DesktopL
     show: false,
     title: locale.messages.welcomeTitle,
     backgroundColor: platform === 'darwin' || platform === 'win32' ? '#00000000' : '#FFFFFF',
+    ...(linuxIcon === undefined ? {} : { icon: linuxIcon }),
     ...(platform === 'darwin' ? {
       titleBarStyle: 'hidden',
       trafficLightPosition: { x: 21, y: 21 },

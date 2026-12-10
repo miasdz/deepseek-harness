@@ -268,6 +268,9 @@ export function createElectronBuilderConfig(
       // deb needs a maintainer; supply it here so fpm does not fall back to an author email the private package omits.
       maintainer: 'Hangzhou DeepSeek Artificial Intelligence Co., Ltd.',
       category: 'Development',
+      // AppImage/deb install a hicolor icon set keyed off productName and reference it from the generated
+      // .desktop file; without this field electron-builder emits no icon entry and the launcher shows a fallback.
+      icon: fileURLToPath(new URL('../resources/icon.png', import.meta.url)),
       target: ['AppImage', 'deb'],
     },
     // deb rejects a packageName containing spaces or "@"; the default derived from productName is invalid as a Debian

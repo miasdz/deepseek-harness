@@ -266,12 +266,18 @@ function platformLoginUrl(authorizeUrl: string): string {
 }
 
 function createWindow(preload: string, show = false, primary = false): BrowserWindow {
+  // Windows reads the exe's embedded icon and macOS reads the bundle's; on Linux the WM only sees an icon
+  // when the BrowserWindow supplies one or a .desktop resolves through the hicolor theme, so set it here.
+  const linuxIcon = process.platform === 'linux'
+    ? (app.isPackaged ? join(process.resourcesPath, 'icon.png') : join(app.getAppPath(), 'resources', 'icon.png'))
+    : undefined
   const window = new BrowserWindow({
     width: 1280,
     height: 820,
     minWidth: 520,
     minHeight: 600,
     show,
+    ...(linuxIcon === undefined ? {} : { icon: linuxIcon }),
     ...(process.platform === 'win32' && primary ? {
       backgroundColor: chromeFallbackFill(),
       titleBarStyle: 'hidden' as const,
