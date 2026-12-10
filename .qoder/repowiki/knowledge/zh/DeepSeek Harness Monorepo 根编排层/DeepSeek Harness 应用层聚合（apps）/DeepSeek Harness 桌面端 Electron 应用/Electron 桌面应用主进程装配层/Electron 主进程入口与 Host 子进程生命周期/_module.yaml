@@ -1,0 +1,13 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/main_entry_and_host_process
+title: Electron 主进程入口与 Host 子进程生命周期
+scope:
+    - apps/desktop/src/main.ts
+    - apps/desktop/src/host-process.ts
+    - apps/desktop/src/fatal-recovery.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/backend_project_management
+    - path: apps/desktop/host_main_process/tray_window_lifecycle
+    - path: apps/desktop/host_main_process/welcome_flow

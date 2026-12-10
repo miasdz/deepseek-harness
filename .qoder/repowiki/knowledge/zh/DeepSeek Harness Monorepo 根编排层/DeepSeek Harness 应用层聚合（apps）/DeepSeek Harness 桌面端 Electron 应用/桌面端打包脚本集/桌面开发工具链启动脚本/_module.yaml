@@ -1,0 +1,10 @@
+schema_version: 1
+module_path: apps/desktop/packaging_scripts/dev_toolchain
+title: 桌面开发工具链启动脚本
+scope:
+    - apps/desktop/scripts/dev.ts
+    - apps/desktop/scripts/development-app.ts
+    - apps/desktop/scripts/development-project.ts
+source_files: []
+depends_on: []
+related_to: []

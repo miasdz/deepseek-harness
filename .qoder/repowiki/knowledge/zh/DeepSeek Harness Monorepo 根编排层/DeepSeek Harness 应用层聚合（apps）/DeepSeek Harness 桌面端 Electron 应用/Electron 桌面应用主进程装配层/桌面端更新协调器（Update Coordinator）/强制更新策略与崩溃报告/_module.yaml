@@ -1,0 +1,14 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/update_coordinator/mandatory_update
+title: 强制更新策略与崩溃报告
+scope:
+    - apps/desktop/src/mandatory-update-ipc.ts
+    - apps/desktop/src/mandatory-update-policy.ts
+    - apps/desktop/src/mandatory-update-window.ts
+    - apps/desktop/src/crash-report.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/update_coordinator/core_coordinator
+    - path: apps/desktop/host_main_process/update_coordinator/state_config
+    - path: apps/desktop/host_main_process/update_coordinator/ui_presentation

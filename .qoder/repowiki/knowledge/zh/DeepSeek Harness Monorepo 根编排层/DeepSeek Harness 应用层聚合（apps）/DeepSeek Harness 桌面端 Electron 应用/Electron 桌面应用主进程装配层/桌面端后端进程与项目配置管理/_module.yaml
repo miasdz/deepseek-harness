@@ -1,0 +1,12 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/backend_project_management
+title: 桌面端后端进程与项目配置管理
+scope:
+    - apps/desktop/src/backend-controller.ts
+    - apps/desktop/src/project-manager.ts
+    - apps/desktop/src/core-package-set.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/command_manager
+    - path: apps/desktop/host_main_process/main_entry_and_host_process

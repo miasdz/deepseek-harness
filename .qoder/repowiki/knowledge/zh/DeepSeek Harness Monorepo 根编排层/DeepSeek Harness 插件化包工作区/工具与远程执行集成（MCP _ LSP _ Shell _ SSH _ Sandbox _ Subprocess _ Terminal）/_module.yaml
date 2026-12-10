@@ -1,0 +1,16 @@
+schema_version: 1
+module_path: packages/tooling_integrations
+title: 工具与远程执行集成（MCP / LSP / Shell / SSH / Sandbox / Subprocess / Terminal）
+scope:
+    - packages/mcp/
+    - packages/lsp/
+    - packages/shell/
+    - packages/ssh/
+    - packages/sandbox/
+    - packages/subprocess/
+    - packages/terminal/
+source_files: []
+depends_on: []
+related_to:
+    - path: native
+    - path: packages/workspace_fs

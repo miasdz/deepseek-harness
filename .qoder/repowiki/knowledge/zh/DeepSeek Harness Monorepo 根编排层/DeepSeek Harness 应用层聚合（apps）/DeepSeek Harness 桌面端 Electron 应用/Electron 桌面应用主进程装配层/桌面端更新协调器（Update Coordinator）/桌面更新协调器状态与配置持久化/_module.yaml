@@ -1,0 +1,14 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/update_coordinator/state_config
+title: 桌面更新协调器状态与配置持久化
+scope:
+    - apps/desktop/src/update-configuration.ts
+    - apps/desktop/src/update-journal.ts
+    - apps/desktop/src/update-schedule.ts
+    - apps/desktop/src/update-settings.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/update_coordinator/core_coordinator
+    - path: apps/desktop/host_main_process/update_coordinator/mandatory_update
+    - path: apps/desktop/host_main_process/update_coordinator/ui_presentation

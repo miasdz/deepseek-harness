@@ -1,0 +1,9 @@
+schema_version: 1
+module_path: apps/web
+title: Web 前端应用构建与 E2E 测试
+scope:
+    - apps/web/
+source_files: []
+depends_on: []
+related_to:
+    - path: packages/api_sdk

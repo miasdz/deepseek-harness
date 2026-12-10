@@ -1,0 +1,15 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/update_coordinator/ui_presentation
+title: 桌面端更新 UI 呈现层
+scope:
+    - apps/desktop/src/update-dialog.ts
+    - apps/desktop/src/update-overlay.ts
+    - apps/desktop/src/update-presentation.ts
+    - apps/desktop/src/update-window.ts
+    - apps/desktop/src/update-attention.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/update_coordinator/core_coordinator
+    - path: apps/desktop/host_main_process/update_coordinator/mandatory_update
+    - path: apps/desktop/host_main_process/update_coordinator/state_config

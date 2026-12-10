@@ -1,0 +1,12 @@
+schema_version: 1
+module_path: packages/jobs_telemetry
+title: 后台任务、遥测与文档附件能力包
+scope:
+    - packages/jobs/
+    - packages/telemetry/
+    - packages/document/
+    - packages/attachment/
+source_files: []
+depends_on: []
+related_to:
+    - path: packages/session_conversation

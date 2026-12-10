@@ -1,0 +1,9 @@
+schema_version: 1
+module_path: apps/desktop_publisher
+title: 桌面发布与灰度放量工具包
+scope:
+    - apps/desktop-publisher/
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/packaging_scripts/publishing_uploading

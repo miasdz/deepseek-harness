@@ -1,0 +1,14 @@
+schema_version: 1
+module_path: packages/session_conversation
+title: 会话数据面、查询与上下文插件、计划任务
+scope:
+    - packages/session/
+    - packages/session-query/
+    - packages/context/
+    - packages/schedule/
+source_files: []
+depends_on: []
+related_to:
+    - path: packages/compaction_util
+    - path: packages/jobs_telemetry
+    - path: packages/workspace_fs

@@ -1,0 +1,9 @@
+schema_version: 1
+module_path: apps/desktop
+title: DeepSeek Harness 桌面端 Electron 应用
+scope:
+    - apps/desktop/
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop_host

@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/command_manager
+title: 桌面端 CLI 命令安装与所有权管理
+scope:
+    - apps/desktop/src/command-manager-entry.ts
+    - apps/desktop/src/command-management.ts
+    - apps/desktop/src/command-installation.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/backend_project_management

@@ -1,0 +1,20 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/preload_orchestration
+title: Electron Preload 桥接与窗口初始化编排
+scope:
+    - apps/desktop/src/preload-app.ts
+    - apps/desktop/src/preload-browser.ts
+    - apps/desktop/src/preload-mandatory-overlay.ts
+    - apps/desktop/src/preload-mandatory.ts
+    - apps/desktop/src/preload-menu.ts
+    - apps/desktop/src/preload-platform-account.ts
+    - apps/desktop/src/preload-platform.ts
+    - apps/desktop/src/preload-theme.ts
+    - apps/desktop/src/preload-update-dialog.ts
+    - apps/desktop/src/preload-welcome.ts
+    - apps/desktop/src/preload-windows.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/ipc_and_platform_view
+    - path: apps/desktop/host_main_process/platform_utilities

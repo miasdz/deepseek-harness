@@ -1,0 +1,13 @@
+schema_version: 1
+module_path: packages/compaction_util
+title: 压缩、通用工具、Typert 类型系统与测试支撑包组
+scope:
+    - packages/compaction/
+    - packages/util/
+    - packages/typert/
+    - packages/test-support/
+source_files: []
+depends_on: []
+related_to:
+    - path: packages/llm_adapters
+    - path: packages/session_conversation

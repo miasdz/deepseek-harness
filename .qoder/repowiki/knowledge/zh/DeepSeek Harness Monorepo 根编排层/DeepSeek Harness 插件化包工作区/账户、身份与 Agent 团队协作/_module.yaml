@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: packages/account_identity_team
+title: 账户、身份与 Agent 团队协作
+scope:
+    - packages/account/
+    - packages/identity/
+    - packages/team/
+source_files: []
+depends_on: []
+related_to:
+    - path: packages/api_sdk

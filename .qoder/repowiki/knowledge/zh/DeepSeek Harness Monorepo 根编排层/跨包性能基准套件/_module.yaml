@@ -1,0 +1,9 @@
+schema_version: 1
+module_path: benchmarks
+title: 跨包性能基准套件
+scope:
+    - benchmarks/
+source_files: []
+depends_on: []
+related_to:
+    - path: scripts

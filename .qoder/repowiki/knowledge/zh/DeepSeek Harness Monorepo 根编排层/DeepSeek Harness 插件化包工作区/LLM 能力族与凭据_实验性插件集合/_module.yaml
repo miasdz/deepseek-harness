@@ -1,0 +1,12 @@
+schema_version: 1
+module_path: packages/llm_adapters
+title: LLM 能力族与凭据/实验性插件集合
+scope:
+    - packages/llm/
+    - packages/credentials/
+    - packages/experimental/
+source_files: []
+depends_on: []
+related_to:
+    - path: packages/compaction_util
+    - path: packages/core_runtime

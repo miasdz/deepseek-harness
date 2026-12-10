@@ -1,0 +1,14 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/update_coordinator/core_coordinator
+title: 桌面更新协调器核心（版本检查/下载/安装生命周期）
+scope:
+    - apps/desktop/src/update-coordinator.ts
+    - apps/desktop/src/update-channel.ts
+    - apps/desktop/src/update-cleanup-log.ts
+    - apps/desktop/src/update-error.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/update_coordinator/mandatory_update
+    - path: apps/desktop/host_main_process/update_coordinator/state_config
+    - path: apps/desktop/host_main_process/update_coordinator/ui_presentation

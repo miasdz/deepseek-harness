@@ -1,0 +1,839 @@
+# 知识卡导出索引文件
+schema_version: 1
+locale: zh-CN
+branch: master
+nodes_managed: true
+exported_at: "2026-12-10T13:31:07Z"
+modules:
+    "":
+        dir_name: DeepSeek Harness Monorepo 根编排层
+        title: DeepSeek Harness Monorepo 根编排层
+        scope:
+            - README.md
+            - CONTRIBUTING.md
+            - .gitignore
+            - Makefile
+            - package.json
+            - pnpm-workspace.yaml
+            - tsconfig.base.json
+            - vitest.config.ts
+            - .editorconfig
+            - .gitattributes
+            - .gitlab-ci.yml
+            - .jscpd.json
+            - .oxlintrc.json
+            - .oxlintrc.staged.json
+            - .rgignore
+            - AGENTS.md
+            - AGENTS.zh.md
+            - BENCHMARK.md
+            - BRAND_GUIDELINES.i18n.yaml
+            - BRAND_GUIDELINES.md
+            - BRAND_GUIDELINES.zh.md
+            - CONTRIBUTING.i18n.yaml
+            - CONTRIBUTING.zh.md
+            - LEARNING-PATH.md
+            - LICENSE
+            - README.i18n.yaml
+            - README.zh.md
+            - SAFETY.i18n.yaml
+            - SAFETY.md
+            - SAFETY.zh.md
+            - THIRD_PARTY_NOTICES.md
+        source_files: []
+        children:
+            - apps
+            - benchmarks
+            - docs
+            - native
+            - packages
+            - python_sdk
+            - scripts
+            - website
+        depends_on: []
+        related_to: []
+    apps:
+        dir_name: DeepSeek Harness 应用层聚合（apps）
+        title: DeepSeek Harness 应用层聚合（apps）
+        scope:
+            - apps/
+        source_files: []
+        children:
+            - apps/cli
+            - apps/desktop
+            - apps/desktop_host
+            - apps/desktop_publisher
+            - apps/plugin_market_generator
+            - apps/web
+        depends_on: []
+        related_to: []
+    apps/cli:
+        dir_name: dsh CLI 启动器与 Profile 编排
+        title: dsh CLI 启动器与 Profile 编排
+        scope:
+            - apps/cli/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: packages/core_runtime
+            - path: python_sdk
+    apps/desktop:
+        dir_name: DeepSeek Harness 桌面端 Electron 应用
+        title: DeepSeek Harness 桌面端 Electron 应用
+        scope:
+            - apps/desktop/
+        source_files: []
+        children:
+            - apps/desktop/host_main_process
+            - apps/desktop/installer_native
+            - apps/desktop/packaging_scripts
+            - apps/desktop/renderer_overlay
+            - apps/desktop/tests
+        depends_on: []
+        related_to:
+            - path: apps/desktop_host
+    apps/desktop/host_main_process:
+        dir_name: Electron 桌面应用主进程装配层
+        title: Electron 桌面应用主进程装配层
+        scope:
+            - apps/desktop/src/
+        source_files: []
+        children:
+            - apps/desktop/host_main_process/backend_project_management
+            - apps/desktop/host_main_process/command_manager
+            - apps/desktop/host_main_process/file_operations
+            - apps/desktop/host_main_process/ipc_and_platform_view
+            - apps/desktop/host_main_process/main_entry_and_host_process
+            - apps/desktop/host_main_process/operation_journal
+            - apps/desktop/host_main_process/platform_utilities
+            - apps/desktop/host_main_process/preload_orchestration
+            - apps/desktop/host_main_process/settings_locale_runtime
+            - apps/desktop/host_main_process/shared_texture_bridge
+            - apps/desktop/host_main_process/tray_window_lifecycle
+            - apps/desktop/host_main_process/update_coordinator
+            - apps/desktop/host_main_process/welcome_flow
+        depends_on: []
+        related_to: []
+    apps/desktop/host_main_process/backend_project_management:
+        dir_name: 桌面端后端进程与项目配置管理
+        title: 桌面端后端进程与项目配置管理
+        scope:
+            - apps/desktop/src/backend-controller.ts
+            - apps/desktop/src/project-manager.ts
+            - apps/desktop/src/core-package-set.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/command_manager
+            - path: apps/desktop/host_main_process/main_entry_and_host_process
+    apps/desktop/host_main_process/command_manager:
+        dir_name: 桌面端 CLI 命令安装与所有权管理
+        title: 桌面端 CLI 命令安装与所有权管理
+        scope:
+            - apps/desktop/src/command-manager-entry.ts
+            - apps/desktop/src/command-management.ts
+            - apps/desktop/src/command-installation.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/backend_project_management
+    apps/desktop/host_main_process/file_operations:
+        dir_name: 桌面端文件操作与拖放子系统
+        title: 桌面端文件操作与拖放子系统
+        scope:
+            - apps/desktop/src/file-actions.ts
+            - apps/desktop/src/file-drag.ts
+            - apps/desktop/src/file-drag-files.ts
+            - apps/desktop/src/directory-picker.ts
+            - apps/desktop/src/owned-directory.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/ipc_and_platform_view
+            - path: apps/desktop/host_main_process/shared_texture_bridge
+    apps/desktop/host_main_process/ipc_and_platform_view:
+        dir_name: 桌面端 IPC 通道与 Platform 隔离视图
+        title: 桌面端 IPC 通道与 Platform 隔离视图
+        scope:
+            - apps/desktop/src/ipc.ts
+            - apps/desktop/src/platform-ipc.ts
+            - apps/desktop/src/platform-view.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/file_operations
+            - path: apps/desktop/host_main_process/preload_orchestration
+    apps/desktop/host_main_process/main_entry_and_host_process:
+        dir_name: Electron 主进程入口与 Host 子进程生命周期
+        title: Electron 主进程入口与 Host 子进程生命周期
+        scope:
+            - apps/desktop/src/main.ts
+            - apps/desktop/src/host-process.ts
+            - apps/desktop/src/fatal-recovery.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/backend_project_management
+            - path: apps/desktop/host_main_process/tray_window_lifecycle
+            - path: apps/desktop/host_main_process/welcome_flow
+    apps/desktop/host_main_process/operation_journal:
+        dir_name: 桌面端操作日志与辅助报告收集
+        title: 桌面端操作日志与辅助报告收集
+        scope:
+            - apps/desktop/src/operation-journal.ts
+            - apps/desktop/src/operation-history.ts
+            - apps/desktop/src/operation-report.ts
+            - apps/desktop/src/operation-report-job.ts
+            - apps/desktop/src/operation-report-worker.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/settings_locale_runtime
+    apps/desktop/host_main_process/platform_utilities:
+        dir_name: 桌面端平台能力与输入策略
+        title: 桌面端平台能力与输入策略
+        scope:
+            - apps/desktop/src/keybindings.ts
+            - apps/desktop/src/keyboard.ts
+            - apps/desktop/src/microphone-permissions.ts
+            - apps/desktop/src/policy-test-auth.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/preload_orchestration
+    apps/desktop/host_main_process/preload_orchestration:
+        dir_name: Electron Preload 桥接与窗口初始化编排
+        title: Electron Preload 桥接与窗口初始化编排
+        scope:
+            - apps/desktop/src/preload-app.ts
+            - apps/desktop/src/preload-browser.ts
+            - apps/desktop/src/preload-mandatory-overlay.ts
+            - apps/desktop/src/preload-mandatory.ts
+            - apps/desktop/src/preload-menu.ts
+            - apps/desktop/src/preload-platform-account.ts
+            - apps/desktop/src/preload-platform.ts
+            - apps/desktop/src/preload-theme.ts
+            - apps/desktop/src/preload-update-dialog.ts
+            - apps/desktop/src/preload-welcome.ts
+            - apps/desktop/src/preload-windows.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/ipc_and_platform_view
+            - path: apps/desktop/host_main_process/platform_utilities
+    apps/desktop/host_main_process/settings_locale_runtime:
+        dir_name: 桌面端设置、本地化与运行时元数据
+        title: 桌面端设置、本地化与运行时元数据
+        scope:
+            - apps/desktop/src/settings.ts
+            - apps/desktop/src/settings-file.ts
+            - apps/desktop/src/locale.ts
+            - apps/desktop/src/locale-cache.ts
+            - apps/desktop/src/client-metadata.ts
+            - apps/desktop/src/release.ts
+            - apps/desktop/src/runtime-tree.ts
+            - apps/desktop/src/duration-env.ts
+            - apps/desktop/src/node-environment.ts
+            - apps/desktop/src/device-info.ts
+            - apps/desktop/src/paths.ts
+            - apps/desktop/src/login-shell-environment.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/operation_journal
+    apps/desktop/host_main_process/shared_texture_bridge:
+        dir_name: 桌面端共享纹理桥接（Main ↔ Host ↔ Renderer）
+        title: 桌面端共享纹理桥接（Main ↔ Host ↔ Renderer）
+        scope:
+            - apps/desktop/src/shared-texture/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/file_operations
+            - path: apps/desktop/installer_native
+    apps/desktop/host_main_process/tray_window_lifecycle:
+        dir_name: 桌面托盘与进程生命周期管理
+        title: 桌面托盘与进程生命周期管理
+        scope:
+            - apps/desktop/src/tray.ts
+            - apps/desktop/src/windows-layout.ts
+            - apps/desktop/src/single-instance.ts
+            - apps/desktop/src/quit-confirmation.ts
+            - apps/desktop/src/background-notice.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/main_entry_and_host_process
+    apps/desktop/host_main_process/update_coordinator:
+        dir_name: 桌面端更新协调器（Update Coordinator）
+        title: 桌面端更新协调器（Update Coordinator）
+        scope:
+            - apps/desktop/src/update-coordinator.ts
+            - apps/desktop/src/update-channel.ts
+            - apps/desktop/src/update-cleanup-log.ts
+            - apps/desktop/src/update-configuration.ts
+            - apps/desktop/src/update-dialog.ts
+            - apps/desktop/src/update-error.ts
+            - apps/desktop/src/update-journal.ts
+            - apps/desktop/src/update-overlay.ts
+            - apps/desktop/src/update-presentation.ts
+            - apps/desktop/src/update-schedule.ts
+            - apps/desktop/src/update-settings.ts
+            - apps/desktop/src/update-window.ts
+            - apps/desktop/src/update-attention.ts
+            - apps/desktop/src/mandatory-update-ipc.ts
+            - apps/desktop/src/mandatory-update-policy.ts
+            - apps/desktop/src/mandatory-update-window.ts
+            - apps/desktop/src/crash-report.ts
+        source_files: []
+        children:
+            - apps/desktop/host_main_process/update_coordinator/core_coordinator
+            - apps/desktop/host_main_process/update_coordinator/mandatory_update
+            - apps/desktop/host_main_process/update_coordinator/state_config
+            - apps/desktop/host_main_process/update_coordinator/ui_presentation
+        depends_on: []
+        related_to:
+            - path: apps/desktop/renderer_overlay
+    apps/desktop/host_main_process/update_coordinator/core_coordinator:
+        dir_name: 桌面更新协调器核心（版本检查_下载_安装生命周期）
+        title: 桌面更新协调器核心（版本检查/下载/安装生命周期）
+        scope:
+            - apps/desktop/src/update-coordinator.ts
+            - apps/desktop/src/update-channel.ts
+            - apps/desktop/src/update-cleanup-log.ts
+            - apps/desktop/src/update-error.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/update_coordinator/mandatory_update
+            - path: apps/desktop/host_main_process/update_coordinator/state_config
+            - path: apps/desktop/host_main_process/update_coordinator/ui_presentation
+    apps/desktop/host_main_process/update_coordinator/mandatory_update:
+        dir_name: 强制更新策略与崩溃报告
+        title: 强制更新策略与崩溃报告
+        scope:
+            - apps/desktop/src/mandatory-update-ipc.ts
+            - apps/desktop/src/mandatory-update-policy.ts
+            - apps/desktop/src/mandatory-update-window.ts
+            - apps/desktop/src/crash-report.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/update_coordinator/core_coordinator
+            - path: apps/desktop/host_main_process/update_coordinator/state_config
+            - path: apps/desktop/host_main_process/update_coordinator/ui_presentation
+    apps/desktop/host_main_process/update_coordinator/state_config:
+        dir_name: 桌面更新协调器状态与配置持久化
+        title: 桌面更新协调器状态与配置持久化
+        scope:
+            - apps/desktop/src/update-configuration.ts
+            - apps/desktop/src/update-journal.ts
+            - apps/desktop/src/update-schedule.ts
+            - apps/desktop/src/update-settings.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/update_coordinator/core_coordinator
+            - path: apps/desktop/host_main_process/update_coordinator/mandatory_update
+            - path: apps/desktop/host_main_process/update_coordinator/ui_presentation
+    apps/desktop/host_main_process/update_coordinator/ui_presentation:
+        dir_name: 桌面端更新 UI 呈现层
+        title: 桌面端更新 UI 呈现层
+        scope:
+            - apps/desktop/src/update-dialog.ts
+            - apps/desktop/src/update-overlay.ts
+            - apps/desktop/src/update-presentation.ts
+            - apps/desktop/src/update-window.ts
+            - apps/desktop/src/update-attention.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/update_coordinator/core_coordinator
+            - path: apps/desktop/host_main_process/update_coordinator/mandatory_update
+            - path: apps/desktop/host_main_process/update_coordinator/state_config
+    apps/desktop/host_main_process/welcome_flow:
+        dir_name: 桌面端欢迎引导流程（Welcome Flow）
+        title: 桌面端欢迎引导流程（Welcome Flow）
+        scope:
+            - apps/desktop/src/welcome-api.ts
+            - apps/desktop/src/welcome-backend.ts
+            - apps/desktop/src/welcome-window.ts
+            - apps/desktop/src/client/WelcomePage.tsx
+            - apps/desktop/src/client/welcome.tsx
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/main_entry_and_host_process
+    apps/desktop/installer_native:
+        dir_name: 桌面端安装器、共享纹理跨进程通道与命令行入口
+        title: 桌面端安装器、共享纹理跨进程通道与命令行入口
+        scope:
+            - apps/desktop/installer/
+            - apps/desktop/native/shared-texture/
+            - apps/desktop/cli/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/shared_texture_bridge
+    apps/desktop/packaging_scripts:
+        dir_name: 桌面端打包脚本集
+        title: 桌面端打包脚本集
+        scope:
+            - apps/desktop/scripts/
+        source_files: []
+        children:
+            - apps/desktop/packaging_scripts/ci_and_runner_scripts
+            - apps/desktop/packaging_scripts/dev_toolchain
+            - apps/desktop/packaging_scripts/macos_signing_notarization
+            - apps/desktop/packaging_scripts/nsis_installer
+            - apps/desktop/packaging_scripts/packaging_orchestration
+            - apps/desktop/packaging_scripts/publishing_uploading
+            - apps/desktop/packaging_scripts/runtime_preparation
+            - apps/desktop/packaging_scripts/windows_signing_timestamping
+        depends_on: []
+        related_to: []
+    apps/desktop/packaging_scripts/ci_and_runner_scripts:
+        dir_name: 桌面端打包 CI 与 Runner 启动脚本
+        title: 桌面端打包 CI 与 Runner 启动脚本
+        scope:
+            - apps/desktop/scripts/archive-desktop-ci.ts
+            - apps/desktop/scripts/start-windows-packaging-runner.ps1
+            - apps/desktop/scripts/setup-macos-packaging.mjs
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/packaging_scripts/packaging_orchestration
+    apps/desktop/packaging_scripts/dev_toolchain:
+        dir_name: 桌面开发工具链启动脚本
+        title: 桌面开发工具链启动脚本
+        scope:
+            - apps/desktop/scripts/dev.ts
+            - apps/desktop/scripts/development-app.ts
+            - apps/desktop/scripts/development-project.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to: []
+    apps/desktop/packaging_scripts/macos_signing_notarization:
+        dir_name: macOS 代码签名与公证脚本
+        title: macOS 代码签名与公证脚本
+        scope:
+            - apps/desktop/scripts/macos-signing-keychain.mjs
+            - apps/desktop/scripts/notarize-macos.d.mts
+            - apps/desktop/scripts/notarize-macos.mjs
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/packaging_scripts/packaging_orchestration
+    apps/desktop/packaging_scripts/nsis_installer:
+        dir_name: NSIS 安装器脚本（目录迁移、重启提示与插件桥接）
+        title: NSIS 安装器脚本（目录迁移、重启提示与插件桥接）
+        scope:
+            - apps/desktop/scripts/installer.nsh
+            - apps/desktop/scripts/installer-directories.nsh
+            - apps/desktop/scripts/restart-banner.nsh
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/packaging_scripts/packaging_orchestration
+    apps/desktop/packaging_scripts/packaging_orchestration:
+        dir_name: 桌面端打包编排与运行记录
+        title: 桌面端打包编排与运行记录
+        scope:
+            - apps/desktop/scripts/package-target.ts
+            - apps/desktop/scripts/packaging-run.mjs
+            - apps/desktop/scripts/packaging-step.mjs
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/packaging_scripts/ci_and_runner_scripts
+            - path: apps/desktop/packaging_scripts/macos_signing_notarization
+            - path: apps/desktop/packaging_scripts/nsis_installer
+            - path: apps/desktop/packaging_scripts/publishing_uploading
+            - path: apps/desktop/packaging_scripts/runtime_preparation
+            - path: apps/desktop/packaging_scripts/windows_signing_timestamping
+    apps/desktop/packaging_scripts/publishing_uploading:
+        dir_name: 桌面端发布上传与本地打包脚本
+        title: 桌面端发布上传与本地打包脚本
+        scope:
+            - apps/desktop/scripts/upload-target.ts
+            - apps/desktop/scripts/pack-local-packages.ts
+            - apps/desktop/scripts/test-host-updates.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/packaging_scripts/packaging_orchestration
+            - path: apps/desktop_publisher
+    apps/desktop/packaging_scripts/runtime_preparation:
+        dir_name: 桌面端运行时准备脚本
+        title: 桌面端运行时准备脚本
+        scope:
+            - apps/desktop/scripts/prepare-runtime.ts
+            - apps/desktop/scripts/prepare-primary-runtime.ts
+            - apps/desktop/scripts/prepare-runtime-manifests.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/packaging_scripts/packaging_orchestration
+    apps/desktop/packaging_scripts/windows_signing_timestamping:
+        dir_name: Windows 硬件签名与时间戳缓存
+        title: Windows 硬件签名与时间戳缓存
+        scope:
+            - apps/desktop/scripts/windows-sign.mjs
+            - apps/desktop/scripts/windows-timestamp.mjs
+            - apps/desktop/scripts/windows-signature-cache.mjs
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/packaging_scripts/packaging_orchestration
+    apps/desktop/renderer_overlay:
+        dir_name: 桌面端渲染器弹窗与更新界面
+        title: 桌面端渲染器弹窗与更新界面
+        scope:
+            - apps/desktop/renderer/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/host_main_process/update_coordinator
+    apps/desktop/tests:
+        dir_name: Desktop 桌面端测试与验收套件
+        title: Desktop 桌面端测试与验收套件
+        scope:
+            - apps/desktop/tests/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to: []
+    apps/desktop_host:
+        dir_name: Electron Desktop Host 进程（Node 子进程）
+        title: Electron Desktop Host 进程（Node 子进程）
+        scope:
+            - apps/desktop-host/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop
+    apps/desktop_publisher:
+        dir_name: 桌面发布与灰度放量工具包
+        title: 桌面发布与灰度放量工具包
+        scope:
+            - apps/desktop-publisher/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/desktop/packaging_scripts/publishing_uploading
+    apps/plugin_market_generator:
+        dir_name: 插件市场索引生成器 CLI
+        title: 插件市场索引生成器 CLI
+        scope:
+            - apps/plugin-market-generator/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: packages/core_runtime
+    apps/web:
+        dir_name: Web 前端应用构建与 E2E 测试
+        title: Web 前端应用构建与 E2E 测试
+        scope:
+            - apps/web/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: packages/api_sdk
+    benchmarks:
+        dir_name: 跨包性能基准套件
+        title: 跨包性能基准套件
+        scope:
+            - benchmarks/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: scripts
+    docs:
+        dir_name: 项目文档与多语言内容仓库
+        title: 项目文档与多语言内容仓库
+        scope:
+            - docs/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: website
+    native:
+        dir_name: Native Addon System（Landlock 启动器与 flock 绑定）
+        title: Native Addon System（Landlock 启动器与 flock 绑定）
+        scope:
+            - native/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: packages/tooling_integrations
+    packages:
+        dir_name: DeepSeek Harness 插件化包工作区
+        title: DeepSeek Harness 插件化包工作区
+        scope:
+            - packages/
+        source_files: []
+        children:
+            - packages/account_identity_team
+            - packages/agent_workflow
+            - packages/api_sdk
+            - packages/client_web_ui
+            - packages/compaction_util
+            - packages/core_runtime
+            - packages/interaction_feedback
+            - packages/jobs_telemetry
+            - packages/llm_adapters
+            - packages/session_conversation
+            - packages/skills_extensions
+            - packages/tooling_integrations
+            - packages/workspace_fs
+        depends_on: []
+        related_to: []
+    packages/account_identity_team:
+        dir_name: 账户、身份与 Agent 团队协作
+        title: 账户、身份与 Agent 团队协作
+        scope:
+            - packages/account/
+            - packages/identity/
+            - packages/team/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: packages/api_sdk
+    packages/agent_workflow:
+        dir_name: Agent 工作流与目标编排包集合
+        title: Agent 工作流与目标编排包集合
+        scope:
+            - packages/plan/
+            - packages/workflow/
+            - packages/goal/
+            - packages/todo/
+            - packages/deliverables/
+            - packages/subagent/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: packages/core_runtime
+            - path: packages/interaction_feedback
+    packages/api_sdk:
+        dir_name: API 网关、SDK 与连接器插件集合
+        title: API 网关、SDK 与连接器插件集合
+        scope:
+            - packages/api/
+            - packages/sdk/
+            - packages/connector/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/web
+            - path: packages/account_identity_team
+            - path: packages/client_web_ui
+    packages/client_web_ui:
+        dir_name: Web 客户端 UI、Web 工具与浏览器能力包集合
+        title: Web 客户端 UI、Web 工具与浏览器能力包集合
+        scope:
+            - packages/client/
+            - packages/web/
+            - packages/browser-use/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: packages/api_sdk
+    packages/compaction_util:
+        dir_name: 压缩、通用工具、Typert 类型系统与测试支撑包组
+        title: 压缩、通用工具、Typert 类型系统与测试支撑包组
+        scope:
+            - packages/compaction/
+            - packages/util/
+            - packages/typert/
+            - packages/test-support/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: packages/llm_adapters
+            - path: packages/session_conversation
+    packages/core_runtime:
+        dir_name: 核心运行时与宿主引导子系统
+        title: 核心运行时与宿主引导子系统
+        scope:
+            - packages/core/
+            - packages/boot/
+            - packages/host/
+            - packages/shared-texture/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/cli
+            - path: apps/plugin_market_generator
+            - path: packages/agent_workflow
+            - path: packages/interaction_feedback
+            - path: packages/llm_adapters
+            - path: packages/skills_extensions
+    packages/interaction_feedback:
+        dir_name: 交互反馈与权限守卫插件集
+        title: 交互反馈与权限守卫插件集
+        scope:
+            - packages/interaction/
+            - packages/feedback/
+            - packages/guard/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: packages/agent_workflow
+            - path: packages/core_runtime
+    packages/jobs_telemetry:
+        dir_name: 后台任务、遥测与文档附件能力包
+        title: 后台任务、遥测与文档附件能力包
+        scope:
+            - packages/jobs/
+            - packages/telemetry/
+            - packages/document/
+            - packages/attachment/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: packages/session_conversation
+    packages/llm_adapters:
+        dir_name: LLM 能力族与凭据_实验性插件集合
+        title: LLM 能力族与凭据/实验性插件集合
+        scope:
+            - packages/llm/
+            - packages/credentials/
+            - packages/experimental/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: packages/compaction_util
+            - path: packages/core_runtime
+    packages/session_conversation:
+        dir_name: 会话数据面、查询与上下文插件、计划任务
+        title: 会话数据面、查询与上下文插件、计划任务
+        scope:
+            - packages/session/
+            - packages/session-query/
+            - packages/context/
+            - packages/schedule/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: packages/compaction_util
+            - path: packages/jobs_telemetry
+            - path: packages/workspace_fs
+    packages/skills_extensions:
+        dir_name: Skills、Extensions、Preset、ACP 与 Computer-Use 能力包组
+        title: Skills、Extensions、Preset、ACP 与 Computer-Use 能力包组
+        scope:
+            - packages/skill/
+            - packages/extensions/
+            - packages/preset/
+            - packages/acp/
+            - packages/computer-use/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: packages/core_runtime
+    packages/tooling_integrations:
+        dir_name: 工具与远程执行集成（MCP _ LSP _ Shell _ SSH _ Sandbox _ Subprocess _ Terminal）
+        title: 工具与远程执行集成（MCP / LSP / Shell / SSH / Sandbox / Subprocess / Terminal）
+        scope:
+            - packages/mcp/
+            - packages/lsp/
+            - packages/shell/
+            - packages/ssh/
+            - packages/sandbox/
+            - packages/subprocess/
+            - packages/terminal/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: native
+            - path: packages/workspace_fs
+    packages/workspace_fs:
+        dir_name: 工作区、文件系统与存储抽象层（workspace_fs_storage_spill）
+        title: 工作区、文件系统与存储抽象层（workspace/fs/storage/spill）
+        scope:
+            - packages/workspace/
+            - packages/fs/
+            - packages/storage/
+            - packages/spill/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: packages/session_conversation
+            - path: packages/tooling_integrations
+    python_sdk:
+        dir_name: DeepSeek Harness Python SDK 与运行时绑定
+        title: DeepSeek Harness Python SDK 与运行时绑定
+        scope:
+            - python/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: apps/cli
+    scripts:
+        dir_name: 仓库构建、质量门禁与发布脚本集合
+        title: 仓库构建、质量门禁与发布脚本集合
+        scope:
+            - scripts/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: benchmarks
+    website:
+        dir_name: DeepSeek Harness 文档站点构建与投影
+        title: DeepSeek Harness 文档站点构建与投影
+        scope:
+            - website/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: docs

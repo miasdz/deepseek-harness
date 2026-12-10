@@ -1,0 +1,16 @@
+schema_version: 1
+module_path: apps/desktop/packaging_scripts/packaging_orchestration
+title: 桌面端打包编排与运行记录
+scope:
+    - apps/desktop/scripts/package-target.ts
+    - apps/desktop/scripts/packaging-run.mjs
+    - apps/desktop/scripts/packaging-step.mjs
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/packaging_scripts/ci_and_runner_scripts
+    - path: apps/desktop/packaging_scripts/macos_signing_notarization
+    - path: apps/desktop/packaging_scripts/nsis_installer
+    - path: apps/desktop/packaging_scripts/publishing_uploading
+    - path: apps/desktop/packaging_scripts/runtime_preparation
+    - path: apps/desktop/packaging_scripts/windows_signing_timestamping

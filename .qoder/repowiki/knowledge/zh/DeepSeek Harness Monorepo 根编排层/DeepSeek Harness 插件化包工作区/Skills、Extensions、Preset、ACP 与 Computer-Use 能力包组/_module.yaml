@@ -1,0 +1,13 @@
+schema_version: 1
+module_path: packages/skills_extensions
+title: Skills、Extensions、Preset、ACP 与 Computer-Use 能力包组
+scope:
+    - packages/skill/
+    - packages/extensions/
+    - packages/preset/
+    - packages/acp/
+    - packages/computer-use/
+source_files: []
+depends_on: []
+related_to:
+    - path: packages/core_runtime

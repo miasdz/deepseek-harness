@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: apps/desktop/packaging_scripts/runtime_preparation
+title: 桌面端运行时准备脚本
+scope:
+    - apps/desktop/scripts/prepare-runtime.ts
+    - apps/desktop/scripts/prepare-primary-runtime.ts
+    - apps/desktop/scripts/prepare-runtime-manifests.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/packaging_scripts/packaging_orchestration

@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: apps/desktop/installer_native
+title: 桌面端安装器、共享纹理跨进程通道与命令行入口
+scope:
+    - apps/desktop/installer/
+    - apps/desktop/native/shared-texture/
+    - apps/desktop/cli/
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/shared_texture_bridge

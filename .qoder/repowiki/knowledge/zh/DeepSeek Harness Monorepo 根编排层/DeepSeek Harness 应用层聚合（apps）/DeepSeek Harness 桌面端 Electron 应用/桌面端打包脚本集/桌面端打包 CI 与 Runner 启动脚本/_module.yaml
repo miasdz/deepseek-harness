@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: apps/desktop/packaging_scripts/ci_and_runner_scripts
+title: 桌面端打包 CI 与 Runner 启动脚本
+scope:
+    - apps/desktop/scripts/archive-desktop-ci.ts
+    - apps/desktop/scripts/start-windows-packaging-runner.ps1
+    - apps/desktop/scripts/setup-macos-packaging.mjs
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/packaging_scripts/packaging_orchestration

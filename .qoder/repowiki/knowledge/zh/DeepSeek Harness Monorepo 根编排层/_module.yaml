@@ -1,0 +1,38 @@
+schema_version: 1
+module_path: ""
+title: DeepSeek Harness Monorepo 根编排层
+scope:
+    - README.md
+    - CONTRIBUTING.md
+    - .gitignore
+    - Makefile
+    - package.json
+    - pnpm-workspace.yaml
+    - tsconfig.base.json
+    - vitest.config.ts
+    - .editorconfig
+    - .gitattributes
+    - .gitlab-ci.yml
+    - .jscpd.json
+    - .oxlintrc.json
+    - .oxlintrc.staged.json
+    - .rgignore
+    - AGENTS.md
+    - AGENTS.zh.md
+    - BENCHMARK.md
+    - BRAND_GUIDELINES.i18n.yaml
+    - BRAND_GUIDELINES.md
+    - BRAND_GUIDELINES.zh.md
+    - CONTRIBUTING.i18n.yaml
+    - CONTRIBUTING.zh.md
+    - LEARNING-PATH.md
+    - LICENSE
+    - README.i18n.yaml
+    - README.zh.md
+    - SAFETY.i18n.yaml
+    - SAFETY.md
+    - SAFETY.zh.md
+    - THIRD_PARTY_NOTICES.md
+source_files: []
+depends_on: []
+related_to: []

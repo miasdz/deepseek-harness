@@ -1,0 +1,13 @@
+schema_version: 1
+module_path: packages/api_sdk
+title: API 网关、SDK 与连接器插件集合
+scope:
+    - packages/api/
+    - packages/sdk/
+    - packages/connector/
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/web
+    - path: packages/account_identity_team
+    - path: packages/client_web_ui

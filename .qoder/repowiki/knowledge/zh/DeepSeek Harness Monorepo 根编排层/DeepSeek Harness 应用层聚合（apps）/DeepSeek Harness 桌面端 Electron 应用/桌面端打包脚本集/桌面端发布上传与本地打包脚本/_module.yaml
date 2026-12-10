@@ -1,0 +1,12 @@
+schema_version: 1
+module_path: apps/desktop/packaging_scripts/publishing_uploading
+title: 桌面端发布上传与本地打包脚本
+scope:
+    - apps/desktop/scripts/upload-target.ts
+    - apps/desktop/scripts/pack-local-packages.ts
+    - apps/desktop/scripts/test-host-updates.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/packaging_scripts/packaging_orchestration
+    - path: apps/desktop_publisher

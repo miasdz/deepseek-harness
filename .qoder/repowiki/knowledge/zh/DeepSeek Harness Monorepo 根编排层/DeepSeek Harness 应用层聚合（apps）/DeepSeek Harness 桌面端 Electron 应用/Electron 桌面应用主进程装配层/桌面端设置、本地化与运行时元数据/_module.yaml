@@ -1,0 +1,20 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/settings_locale_runtime
+title: 桌面端设置、本地化与运行时元数据
+scope:
+    - apps/desktop/src/settings.ts
+    - apps/desktop/src/settings-file.ts
+    - apps/desktop/src/locale.ts
+    - apps/desktop/src/locale-cache.ts
+    - apps/desktop/src/client-metadata.ts
+    - apps/desktop/src/release.ts
+    - apps/desktop/src/runtime-tree.ts
+    - apps/desktop/src/duration-env.ts
+    - apps/desktop/src/node-environment.ts
+    - apps/desktop/src/device-info.ts
+    - apps/desktop/src/paths.ts
+    - apps/desktop/src/login-shell-environment.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/operation_journal

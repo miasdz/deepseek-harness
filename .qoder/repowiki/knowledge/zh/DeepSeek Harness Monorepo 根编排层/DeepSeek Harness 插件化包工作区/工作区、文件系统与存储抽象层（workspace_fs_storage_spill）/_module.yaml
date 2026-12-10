@@ -1,0 +1,13 @@
+schema_version: 1
+module_path: packages/workspace_fs
+title: 工作区、文件系统与存储抽象层（workspace/fs/storage/spill）
+scope:
+    - packages/workspace/
+    - packages/fs/
+    - packages/storage/
+    - packages/spill/
+source_files: []
+depends_on: []
+related_to:
+    - path: packages/session_conversation
+    - path: packages/tooling_integrations

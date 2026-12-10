@@ -1,0 +1,17 @@
+schema_version: 1
+module_path: packages/core_runtime
+title: 核心运行时与宿主引导子系统
+scope:
+    - packages/core/
+    - packages/boot/
+    - packages/host/
+    - packages/shared-texture/
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/cli
+    - path: apps/plugin_market_generator
+    - path: packages/agent_workflow
+    - path: packages/interaction_feedback
+    - path: packages/llm_adapters
+    - path: packages/skills_extensions

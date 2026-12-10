@@ -1,0 +1,13 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/operation_journal
+title: 桌面端操作日志与辅助报告收集
+scope:
+    - apps/desktop/src/operation-journal.ts
+    - apps/desktop/src/operation-history.ts
+    - apps/desktop/src/operation-report.ts
+    - apps/desktop/src/operation-report-job.ts
+    - apps/desktop/src/operation-report-worker.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/settings_locale_runtime

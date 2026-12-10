@@ -1,0 +1,12 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/platform_utilities
+title: 桌面端平台能力与输入策略
+scope:
+    - apps/desktop/src/keybindings.ts
+    - apps/desktop/src/keyboard.ts
+    - apps/desktop/src/microphone-permissions.ts
+    - apps/desktop/src/policy-test-auth.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/preload_orchestration

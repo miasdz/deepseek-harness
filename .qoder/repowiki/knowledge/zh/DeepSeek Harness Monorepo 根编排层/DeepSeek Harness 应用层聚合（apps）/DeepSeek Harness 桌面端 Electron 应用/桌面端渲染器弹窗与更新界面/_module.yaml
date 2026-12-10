@@ -1,0 +1,9 @@
+schema_version: 1
+module_path: apps/desktop/renderer_overlay
+title: 桌面端渲染器弹窗与更新界面
+scope:
+    - apps/desktop/renderer/
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/update_coordinator

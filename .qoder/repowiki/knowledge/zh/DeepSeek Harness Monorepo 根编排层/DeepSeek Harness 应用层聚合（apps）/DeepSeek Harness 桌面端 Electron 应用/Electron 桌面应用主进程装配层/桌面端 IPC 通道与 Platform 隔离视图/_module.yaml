@@ -1,0 +1,12 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/ipc_and_platform_view
+title: 桌面端 IPC 通道与 Platform 隔离视图
+scope:
+    - apps/desktop/src/ipc.ts
+    - apps/desktop/src/platform-ipc.ts
+    - apps/desktop/src/platform-view.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/file_operations
+    - path: apps/desktop/host_main_process/preload_orchestration

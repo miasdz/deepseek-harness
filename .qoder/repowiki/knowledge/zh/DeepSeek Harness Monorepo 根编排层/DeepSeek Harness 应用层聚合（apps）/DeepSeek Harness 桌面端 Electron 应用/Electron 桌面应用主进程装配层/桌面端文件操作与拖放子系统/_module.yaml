@@ -1,0 +1,14 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/file_operations
+title: 桌面端文件操作与拖放子系统
+scope:
+    - apps/desktop/src/file-actions.ts
+    - apps/desktop/src/file-drag.ts
+    - apps/desktop/src/file-drag-files.ts
+    - apps/desktop/src/directory-picker.ts
+    - apps/desktop/src/owned-directory.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/ipc_and_platform_view
+    - path: apps/desktop/host_main_process/shared_texture_bridge

@@ -1,0 +1,9 @@
+schema_version: 1
+module_path: native
+title: Native Addon System（Landlock 启动器与 flock 绑定）
+scope:
+    - native/
+source_files: []
+depends_on: []
+related_to:
+    - path: packages/tooling_integrations

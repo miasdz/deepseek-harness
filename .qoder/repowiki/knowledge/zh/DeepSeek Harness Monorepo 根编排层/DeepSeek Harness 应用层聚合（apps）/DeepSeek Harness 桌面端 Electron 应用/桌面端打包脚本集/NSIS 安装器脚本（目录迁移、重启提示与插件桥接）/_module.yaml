@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: apps/desktop/packaging_scripts/nsis_installer
+title: NSIS 安装器脚本（目录迁移、重启提示与插件桥接）
+scope:
+    - apps/desktop/scripts/installer.nsh
+    - apps/desktop/scripts/installer-directories.nsh
+    - apps/desktop/scripts/restart-banner.nsh
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/packaging_scripts/packaging_orchestration

@@ -1,0 +1,9 @@
+schema_version: 1
+module_path: apps/desktop_host
+title: Electron Desktop Host 进程（Node 子进程）
+scope:
+    - apps/desktop-host/
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop

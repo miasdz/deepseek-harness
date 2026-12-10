@@ -1,0 +1,12 @@
+schema_version: 1
+module_path: packages/interaction_feedback
+title: 交互反馈与权限守卫插件集
+scope:
+    - packages/interaction/
+    - packages/feedback/
+    - packages/guard/
+source_files: []
+depends_on: []
+related_to:
+    - path: packages/agent_workflow
+    - path: packages/core_runtime

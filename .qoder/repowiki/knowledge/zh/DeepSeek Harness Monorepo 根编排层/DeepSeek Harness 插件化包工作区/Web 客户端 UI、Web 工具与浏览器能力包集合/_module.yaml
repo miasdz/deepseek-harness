@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: packages/client_web_ui
+title: Web 客户端 UI、Web 工具与浏览器能力包集合
+scope:
+    - packages/client/
+    - packages/web/
+    - packages/browser-use/
+source_files: []
+depends_on: []
+related_to:
+    - path: packages/api_sdk

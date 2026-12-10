@@ -1,0 +1,25 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/update_coordinator
+title: 桌面端更新协调器（Update Coordinator）
+scope:
+    - apps/desktop/src/update-coordinator.ts
+    - apps/desktop/src/update-channel.ts
+    - apps/desktop/src/update-cleanup-log.ts
+    - apps/desktop/src/update-configuration.ts
+    - apps/desktop/src/update-dialog.ts
+    - apps/desktop/src/update-error.ts
+    - apps/desktop/src/update-journal.ts
+    - apps/desktop/src/update-overlay.ts
+    - apps/desktop/src/update-presentation.ts
+    - apps/desktop/src/update-schedule.ts
+    - apps/desktop/src/update-settings.ts
+    - apps/desktop/src/update-window.ts
+    - apps/desktop/src/update-attention.ts
+    - apps/desktop/src/mandatory-update-ipc.ts
+    - apps/desktop/src/mandatory-update-policy.ts
+    - apps/desktop/src/mandatory-update-window.ts
+    - apps/desktop/src/crash-report.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/renderer_overlay

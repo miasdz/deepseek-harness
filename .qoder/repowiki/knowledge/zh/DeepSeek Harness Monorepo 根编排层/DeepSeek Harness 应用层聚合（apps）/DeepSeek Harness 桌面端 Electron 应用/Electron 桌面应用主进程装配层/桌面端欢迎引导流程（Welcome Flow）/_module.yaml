@@ -1,0 +1,13 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/welcome_flow
+title: 桌面端欢迎引导流程（Welcome Flow）
+scope:
+    - apps/desktop/src/welcome-api.ts
+    - apps/desktop/src/welcome-backend.ts
+    - apps/desktop/src/welcome-window.ts
+    - apps/desktop/src/client/WelcomePage.tsx
+    - apps/desktop/src/client/welcome.tsx
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/main_entry_and_host_process

@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: apps/desktop/packaging_scripts/windows_signing_timestamping
+title: Windows 硬件签名与时间戳缓存
+scope:
+    - apps/desktop/scripts/windows-sign.mjs
+    - apps/desktop/scripts/windows-timestamp.mjs
+    - apps/desktop/scripts/windows-signature-cache.mjs
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/packaging_scripts/packaging_orchestration

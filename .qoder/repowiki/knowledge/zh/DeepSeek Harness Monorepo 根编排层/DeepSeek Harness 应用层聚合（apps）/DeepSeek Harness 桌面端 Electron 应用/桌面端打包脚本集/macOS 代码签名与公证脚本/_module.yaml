@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: apps/desktop/packaging_scripts/macos_signing_notarization
+title: macOS 代码签名与公证脚本
+scope:
+    - apps/desktop/scripts/macos-signing-keychain.mjs
+    - apps/desktop/scripts/notarize-macos.d.mts
+    - apps/desktop/scripts/notarize-macos.mjs
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/packaging_scripts/packaging_orchestration

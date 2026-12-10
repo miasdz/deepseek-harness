@@ -1,0 +1,10 @@
+schema_version: 1
+module_path: apps/desktop/host_main_process/shared_texture_bridge
+title: 桌面端共享纹理桥接（Main ↔ Host ↔ Renderer）
+scope:
+    - apps/desktop/src/shared-texture/
+source_files: []
+depends_on: []
+related_to:
+    - path: apps/desktop/host_main_process/file_operations
+    - path: apps/desktop/installer_native

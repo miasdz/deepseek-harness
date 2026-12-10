@@ -1,0 +1,15 @@
+schema_version: 1
+module_path: packages/agent_workflow
+title: Agent 工作流与目标编排包集合
+scope:
+    - packages/plan/
+    - packages/workflow/
+    - packages/goal/
+    - packages/todo/
+    - packages/deliverables/
+    - packages/subagent/
+source_files: []
+depends_on: []
+related_to:
+    - path: packages/core_runtime
+    - path: packages/interaction_feedback
