@@ -8,6 +8,9 @@
 - [apps/desktop/package.json](file://apps/desktop/package.json)
 - [apps/desktop/src/main.ts](file://apps/desktop/src/main.ts)
 - [apps/desktop/src/welcome-window.ts](file://apps/desktop/src/welcome-window.ts)
+- [apps/desktop/scripts/package-target.ts](file://apps/desktop/scripts/package-target.ts)
+- [apps/desktop/scripts/desktop-package-environment.mjs](file://apps/desktop/scripts/desktop-package-environment.mjs)
+- [apps/desktop/scripts/prepare-runtime.ts](file://apps/desktop/scripts/prepare-runtime.ts)
 </cite>
 
 ## 目录
@@ -132,6 +135,22 @@ Artifacts --> End(["结束"])
 - [apps/desktop/scripts/electron-builder-config.mjs:112-130](file://apps/desktop/scripts/electron-builder-config.mjs#L112-L130)
 - [apps/desktop/scripts/electron-builder-config.mjs:264-280](file://apps/desktop/scripts/electron-builder-config.mjs#L264-L280)
 
+### 网络代理与 NODE_USE_ENV_PROXY 环境变量
+- 代理需求背景
+  - Linux 打包过程中，Electron 二进制及其子进程通过 Node.js 内置 fetch 机制下载 Electron 发行包、Node 运行时与相关依赖。当构建主机处于企业代理或受限网络环境中时，若未正确传递系统代理设置，会导致下载失败并中断构建。
+- NODE_USE_ENV_PROXY 的作用
+  - 设置 `NODE_USE_ENV_PROXY=1` 后，Node.js 会在进程启动时读取 `HTTP_PROXY`、`HTTPS_PROXY`、`NO_PROXY` 等环境变量，并将其应用于内置的网络请求。这确保了 Electron 下载器、pnpm 安装过程以及后续的子进程都能遵循系统的代理配置。
+- 在 Linux 打包流程中的应用
+  - 在 Linux 目标下，打包脚本会继承父进程的代理环境变量。当检测到代理配置存在时，应显式设置 `NODE_USE_ENV_PROXY=1`，以确保整个构建链路（包括 Electron 下载、依赖安装、运行时准备）都能正确使用代理。
+  - 对于企业环境中的开发者，建议在构建命令前导出该环境变量：`export NODE_USE_ENV_PROXY=1`，并确保 `HTTP_PROXY` 和 `HTTPS_PROXY` 已正确设置为公司的代理服务器地址。
+- 故障排除
+  - 如果构建过程中出现网络连接超时或无法访问外部资源的情况，首先检查是否设置了 `NODE_USE_ENV_PROXY=1`，然后验证代理 URL 格式是否正确（应为 `http://host:port` 或 `https://host:port`），最后确认代理服务器允许访问 GitHub Releases 和 npm 注册表。
+
+**章节来源**
+- [apps/desktop/scripts/package-target.ts:378-384](file://apps/desktop/scripts/package-target.ts#L378-L384)
+- [apps/desktop/scripts/prepare-runtime.ts:23-36](file://apps/desktop/scripts/prepare-runtime.ts#L23-L36)
+- [LEARNING-PATH.md:8](file://LEARNING-PATH.md#L8)
+
 ### 目录构建与运行时代码完整性
 - 目录构建
   - 使用 `package:linux:x64:dir` 仅准备可运行的应用目录，不调用 electron-builder 打包器，便于快速迭代与容器内直接运行。
@@ -182,14 +201,14 @@ G --> |否| J["不设置 icon，使用平台默认"]
 **图示来源**
 - [apps/desktop/scripts/electron-builder-config.mjs:264-280](file://apps/desktop/scripts/electron-builder-config.mjs#L264-L280)
 - [apps/desktop/src/main.ts:268-280](file://apps/desktop/src/main.ts#L268-L280)
-- [apps/desktop/src/welcome-window.ts:16-33](file://apps/desktop/src/welcome-window.ts#L16-L33)
+- [apps/desktop/src/welcome-window.ts:16-33](file://apps/desktop/src/welcome-window.ts#L16-33)
 
 **章节来源**
 - [apps/desktop/scripts/electron-builder-config.mjs:264-280](file://apps/desktop/scripts/electron-builder-config.mjs#L264-L280)
 - [apps/desktop/packaging/README.md:142-150](file://apps/desktop/packaging/README.md#L142-L150)
 - [apps/desktop/packaging/README.md:267-277](file://apps/desktop/packaging/README.md#L267-L277)
 - [apps/desktop/src/main.ts:268-280](file://apps/desktop/src/main.ts#L268-L280)
-- [apps/desktop/src/welcome-window.ts:16-33](file://apps/desktop/src/welcome-window.ts#L16-L33)
+- [apps/desktop/src/welcome-window.ts:16-33](file://apps/desktop/src/welcome-window.ts#L16-33)
 
 ### 跨发行版兼容性与依赖解析优化
 - 兼容范围
@@ -245,6 +264,7 @@ Tools --> Artifacts["AppImage / deb"]
 - 构建失败
   - 确认 DSH_DESKTOP_TARGET_PLATFORM=linux 与 DSH_DESKTOP_TARGET_ARCH=x64。
   - 检查 DSH_DESKTOP_PACKAGE_CACHE_DIR 是否为非空绝对路径且具备读写权限。
+  - **新增** 在企业代理环境中，确保设置 `NODE_USE_ENV_PROXY=1` 并正确配置 `HTTP_PROXY` 和 `HTTPS_PROXY` 环境变量，以避免 Electron 下载失败。
 - 安装失败
   - deb 安装前确保系统存在 libgtk-3、libnss3、libxss1 等基础库；AppImage 需保证运行环境具备 FUSE 或采用 --appimage-extract-and-run。
 - 图标与菜单缺失
@@ -259,10 +279,10 @@ Tools --> Artifacts["AppImage / deb"]
 - [apps/desktop/scripts/electron-builder-config.mjs:264-280](file://apps/desktop/scripts/electron-builder-config.mjs#L264-L280)
 - [apps/desktop/packaging/README.md:249-297](file://apps/desktop/packaging/README.md#L249-L297)
 - [apps/desktop/src/main.ts:268-280](file://apps/desktop/src/main.ts#L268-L280)
-- [apps/desktop/src/welcome-window.ts:16-33](file://apps/desktop/src/welcome-window.ts#L16-L33)
+- [apps/desktop/src/welcome-window.ts:16-33](file://apps/desktop/src/welcome-window.ts#L16-33)
 
 ## 结论
-Linux 平台在当前仓库中作为开发构建目标，主要服务于本地验证、容器化部署与内部分发。打包流程通过 electron-builder 同时生成 AppImage 与 deb，并在元数据层面完成桌面环境适配。由于不涉及发布通道，Linux 目标不嵌入自动更新与强制更新策略。通过在 electron-builder 配置中声明 icon 字段，AppImage 与 deb 会生成 hicolor 图标集并在 .desktop 文件中写入 Icon 条目；同时在主窗口与欢迎窗口的 Linux 分支中，根据开发或打包环境正确解析 icon.png 并传入 BrowserWindow，从而保证桌面启动器与窗口图标一致显示。建议在常见发行版上进行安装与运行验证，并结合系统服务或容器编排实现沙箱化部署。
+Linux 平台在当前仓库中作为开发构建目标，主要服务于本地验证、容器化部署与内部分发。打包流程通过 electron-builder 同时生成 AppImage 与 deb，并在元数据层面完成桌面环境适配。由于不涉及发布通道，Linux 目标不嵌入自动更新与强制更新策略。通过在 electron-builder 配置中声明 icon 字段，AppImage 与 deb 会生成 hicolor 图标集并在 .desktop 文件中写入 Icon 条目；同时在主窗口与欢迎窗口的 Linux 分支中，根据开发或打包环境正确解析 icon.png 并传入 BrowserWindow，从而保证桌面启动器与窗口图标一致显示。建议在常见发行版上进行安装与运行验证，并结合系统服务或容器编排实现沙箱化部署。对于企业代理环境，务必设置 `NODE_USE_ENV_PROXY=1` 以确保 Electron 下载和网络请求能够正确通过代理服务器。
 
 [本节为总结性内容，不直接分析具体文件]
 
@@ -275,15 +295,20 @@ Linux 平台在当前仓库中作为开发构建目标，主要服务于本地�
   - `DSH_DESKTOP_TARGET_PLATFORM=linux`
   - `DSH_DESKTOP_TARGET_ARCH=x64`
   - `DSH_DESKTOP_PACKAGE_CACHE_DIR=/绝对路径/缓存目录`
+  - **新增** `NODE_USE_ENV_PROXY=1`（企业代理环境必需）
+  - **新增** `HTTP_PROXY=http://proxy-server:port`（企业代理环境必需）
+  - **新增** `HTTPS_PROXY=https://proxy-server:port`（企业代理环境必需）
 - 适配要点
   - AppImage：单文件分发，适合容器与无包管理器的环境。
   - deb：适合 Ubuntu/Debian 系，配合 apt/dpkg 安装与升级。
   - 桌面集成：确保 electron-builder 的 Linux 配置包含 icon 字段，使 hicolor 图标集与 .desktop 的 Icon 条目随包安装；同时确认 Linux 下 BrowserWindow 已传入图标路径。
   - 依赖库：安装必要的 GTK/NSS/XSS 等运行时库。
+  - **新增** 代理配置：在企业环境中，确保设置 `NODE_USE_ENV_PROXY=1` 并正确配置代理环境变量，以避免构建过程中的网络下载失败。
 
 **章节来源**
 - [apps/desktop/package.json:32-45](file://apps/desktop/package.json#L32-L45)
 - [apps/desktop/scripts/electron-builder-config.mjs:264-280](file://apps/desktop/scripts/electron-builder-config.mjs#L264-L280)
 - [apps/desktop/packaging/README.md:212-228](file://apps/desktop/packaging/README.md#L212-L228)
 - [apps/desktop/src/main.ts:268-280](file://apps/desktop/src/main.ts#L268-L280)
-- [apps/desktop/src/welcome-window.ts:16-33](file://apps/desktop/src/welcome-window.ts#L16-L33)
+- [apps/desktop/src/welcome-window.ts:16-33](file://apps/desktop/src/welcome-window.ts#L16-33)
+- [LEARNING-PATH.md:8](file://LEARNING-PATH.md#L8)
