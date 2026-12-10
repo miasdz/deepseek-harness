@@ -5,6 +5,8 @@
 > `verify-doc-budgets` 字数预算管控，个人笔记放进去会让 CI 变红；本文件不在任何门禁的扫描模式内，
 > 也不要随功能 PR 一起提交。
 
+打包：NODE_USE_ENV_PROXY=1
+
 文档内链接一律指向中文版（`.zh.md`）。5 个例外保持英文，因为它们依仓库规则只维护英文，本就没有中文对侧文件：[docs/AGENTS.md](docs/AGENTS.md)、[packages/client/AGENTS.md](packages/client/AGENTS.md)、[docs/i18n/terminology.md](docs/i18n/terminology.md)（该表本身中英并列）、以及两个 skill 定义 [dsh-pre-push-checks](.agents/skills/dsh-pre-push-checks/SKILL.md)、[dsh-pr-description](.agents/skills/dsh-pr-description/SKILL.md)。注意根 [AGENTS.zh.md](AGENTS.zh.md) 是个人自存译文，不在语料门禁范围内。
 
 目标：从「完全不了解本项目」推进到「能按仓库标准独立开发并交付一个插件特性」。
